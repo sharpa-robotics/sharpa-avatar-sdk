@@ -1,124 +1,73 @@
 # Sharpa Avatar SDK
 
-Sharpa Avatar SDK provides libraries and APIs for integrating Sharpa AvatarExo Glove into custom applications and robotics software stacks.
-
----
+Sharpa Avatar SDK provides C++ and Python APIs, examples, and a backend service for integrating Sharpa AvatarExo Gloves into robotics applications.
 
 ## 📥 Download
 
-Download the latest SDK package from [Releases](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases).
+The current release is [v1.8.1](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/tag/v1.8.1).
 
-Choose the package that matches your system architecture:
+For Ubuntu or Debian on amd64, download [avatar-sdk_1.8.1-2_amd64.deb](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/download/v1.8.1/avatar-sdk_1.8.1-2_amd64.deb).
 
-```
-avatar-sdk_<version>_<arch>.deb
-```
+If you are installing Sharpa Avatar App 1.2.3, you do not need to download this SDK package separately. The App installer includes the same package for new installations without an existing SDK.
 
----
+## 🚀 Install the SDK separately
 
-## 🚀 Installation (Ubuntu / Debian)
-
-Install the downloaded package with APT:
+For applications that use the SDK directly, open a terminal in the directory containing the downloaded `.deb`, then install it with APT:
 
 ```bash
-sudo apt install ./avatar-sdk_<version>_<arch>.deb
+sudo apt install ./avatar-sdk_1.8.1-2_amd64.deb
 ```
 
-Using `apt install` is recommended because it resolves the SDK's system dependencies automatically.
 
-The SDK is installed under:
+The SDK installs under `/opt/avatar-sdk/`. The backend executable is available at `/opt/avatar-sdk/bin/avatar-backend`.
 
-```
-/opt/avatar-sdk/
-```
+## 📦 What the SDK provides
 
----
+- Device discovery, connection management, and status.
+- Wired and wireless glove connections.
+- Joint and IMU data for supported integrations.
+- C++ and Python APIs and examples.
+- A backend service for applications that use the SDK data stream.
 
-## 📦 Installed layout
+See the documentation and examples included with the release for API details and supported Python versions.
 
-| Item | Path |
-|---|---|
-| C++ headers | `/opt/avatar-sdk/include/` |
-| Shared libraries | `/opt/avatar-sdk/lib/` |
-| Backend runtime | `/opt/avatar-sdk/bin/avatar-backend` |
-| Configuration and resources | `/opt/avatar-sdk/share/` |
-| Backend command | `/usr/local/bin/avatar-backend` |
+## 📱 Use with Sharpa Avatar App
 
-The exact contents and supported Python versions may differ by release and architecture. Check the release notes before installing.
+[Sharpa Avatar App](https://github.com/sharpa-robotics/sharpa-avatar-app/releases/tag/v1.2.3) is distributed separately. If no SDK is installed, App 1.2.3 installs its included `avatar-sdk 1.8.1-2` package, so App users only need to download the App installer. When updating an existing installation, the installer can install the matching SDK version from the configured Sharpa APT repository.
 
----
+The SDK installation starts after the App package is installed and may finish shortly afterward. Follow the App README to check its installation status.
 
-## ▶️ Quick check
-
-After installation:
+## ▶️ Check a standalone installation
 
 ```bash
 avatar-backend --help
 ```
 
-For C++ and Python integration details, use the documentation included with the selected release.
-
----
-
-## 📱 Sharpa Avatar App
-
-[Sharpa Avatar App](https://github.com/sharpa-robotics/sharpa-avatar-app) and Sharpa Avatar SDK are versioned and released separately.
-
-The supported App installer configures the Sharpa software repository and installs an SDK version compatible with the App. The App package does not contain the SDK; it declares a minimum SDK requirement and APT resolves an available version that satisfies it.
-
-If you are installing the SDK for use with Sharpa Avatar App, follow the App repository's installation instructions instead of installing arbitrary SDK versions manually.
-
----
-
-## 🔗 Compatibility
-
-| Avatar SDK | Avatar App | Bundled firmware | Notes |
-|---|---|---|---|
-| 1.7.4 | 1.1.39 | 2.0.7 | Production release |
-
-This table will be updated with every public SDK release.
-
----
-
 ## 🔄 Update
 
-Install the newer package with APT:
+For standalone SDK use, download the new package from [Releases](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases), then run `sudo apt install` with the path to that file.
 
-```bash
-sudo apt install ./avatar-sdk_<new-version>_<arch>.deb
-```
-
-When the SDK is managed as an App dependency, use the matching Sharpa Avatar App installer bundle for the supported upgrade path.
-
----
+For App use, follow the App release instructions. App upgrades can retrieve the matching SDK version from the Sharpa APT repository.
 
 ## ❌ Uninstall
-
-For a standalone SDK installation:
 
 ```bash
 sudo apt remove avatar-sdk
 ```
 
-If Sharpa Avatar App is installed, its package dependency may require the SDK to remain installed. Remove or update the App first.
-
----
+Removing the App does not automatically remove the SDK package.
 
 ## ⚠️ Requirements
 
-- Ubuntu or Debian-based Linux
-- x86_64 (amd64) or ARM64, when an asset for that architecture is provided
-- C++17 or later for C++ integrations
-- A Python version and architecture matching one of the Python modules included in the selected release
+- Ubuntu or Debian-based Linux.
+- An architecture supported by the selected release.
+- C++17 or later for C++ integrations.
+- A Python version matching a binding included with the release, when using Python.
 
----
-
-## Related downloads
+## 🔗 Related downloads
 
 - [Sharpa Avatar App](https://github.com/sharpa-robotics/sharpa-avatar-app)
 - [Sharpa Avatar Firmware](https://github.com/sharpa-robotics/sharpa-avatar-ae01-firmware)
-
----
 
 ## 📞 Support
 
