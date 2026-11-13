@@ -18,7 +18,6 @@ For applications that use the SDK directly, open a terminal in the directory con
 sudo apt install ./avatar-sdk_1.8.1-2_amd64.deb
 ```
 
-
 The SDK installs under `/opt/avatar-sdk/`. The backend executable is available at `/opt/avatar-sdk/bin/avatar-backend`.
 
 ## 📦 What the SDK provides
@@ -30,6 +29,14 @@ The SDK installs under `/opt/avatar-sdk/`. The backend executable is available a
 - A backend service for applications that use the SDK data stream.
 
 See the documentation and examples included with the release for API details and supported Python versions.
+
+## 🔗 Compatibility
+
+| Avatar SDK | Avatar App | Bundled firmware image | Notes |
+|---|---|---|---|
+| 1.8.1-2 | 1.2.3 | 2.0.8 | Current public release |
+
+SDK v1.8.1 includes `AvatarG_Release_2.0.8.pkg` under `/opt/avatar-sdk/share/firmware/`. This is the firmware image supplied with the SDK, not a stated minimum device firmware version. Installing the SDK does not update the firmware on a connected glove. See the [firmware releases](https://github.com/sharpa-robotics/sharpa-avatar-ae01-firmware/releases) for firmware downloads and release notes.
 
 ## 📱 Use with Sharpa Avatar App
 
