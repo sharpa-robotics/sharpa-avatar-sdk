@@ -54,7 +54,7 @@ The SDK installation starts after the App package is installed and may finish sh
 avatar-backend --help
 ```
 
-## Read glove joint angles with Python
+## Read robot joint angles with Python
 
 The installed sample reads 22 retargeted robot joint angles per hand. Use CPython 3.10–3.13 on amd64 or arm64. Plug in the USB dongle, power on a paired glove, and close the Avatar App or any standalone backend using the dongle.
 
