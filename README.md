@@ -4,18 +4,21 @@ Sharpa Avatar SDK provides C++ and Python APIs, examples, and a backend service 
 
 ## 📥 Download
 
-The current release is [v1.8.1](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/tag/v1.8.1).
+The current release is [v2.0.0](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/tag/v2.0.0).
 
-For Ubuntu or Debian on amd64, download [avatar-sdk_1.8.1-2_amd64.deb](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/download/v1.8.1/avatar-sdk_1.8.1-2_amd64.deb).
+Run `dpkg --print-architecture` and choose the matching package.
 
-If you are installing Sharpa Avatar App 1.2.3, you do not need to download this SDK package separately. The App installer includes the same package for new installations without an existing SDK.
+- **amd64** — [avatar-sdk_2.0.0-8_amd64.deb](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/download/v2.0.0/avatar-sdk_2.0.0-8_amd64.deb)
+- **arm64** — [avatar-sdk_2.0.0-8_arm64.deb](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases/download/v2.0.0/avatar-sdk_2.0.0-8_arm64.deb)
+
+If you are installing Sharpa Avatar App 1.3.0, you do not need to download this SDK package separately. The App installer includes the same package for new installations without an existing SDK.
 
 ## 🚀 Install the SDK separately
 
 For applications that use the SDK directly, open a terminal in the directory containing the downloaded `.deb`, then install it with APT:
 
 ```bash
-sudo apt install ./avatar-sdk_1.8.1-2_amd64.deb
+sudo apt install "./avatar-sdk_2.0.0-8_$(dpkg --print-architecture).deb"
 ```
 
 The SDK installs under `/opt/avatar-sdk/`. The backend executable is available at `/opt/avatar-sdk/bin/avatar-backend`.
@@ -34,13 +37,14 @@ See the documentation and examples included with the release for API details and
 
 | Avatar SDK | Avatar App | Bundled firmware image | Notes |
 |---|---|---|---|
-| 1.8.1-2 | 1.2.3 | 2.0.8 | Current public release |
+| 2.0.0-8 | 1.3.0 | 2.0.8 and 2.1.0 (.pkg) | Current public release |
+| 1.8.1-2 | 1.2.3 | 2.0.8 | Previous public release |
 
-SDK v1.8.1 includes `AvatarG_Release_2.0.8.pkg` under `/opt/avatar-sdk/share/firmware/`. This is the firmware image supplied with the SDK, not a stated minimum device firmware version. Installing the SDK does not update the firmware on a connected glove. See the [firmware releases](https://github.com/sharpa-robotics/sharpa-avatar-ae01-firmware/releases) for firmware downloads and release notes.
+SDK v2.0.0 includes `AvatarG_Release_2.0.8.pkg` and `AvatarG_Release_2.1.0.pkg` under `/opt/avatar-sdk/share/firmware/`. Installing the SDK does not update the firmware on a connected glove. See the [firmware releases](https://github.com/sharpa-robotics/sharpa-avatar-ae01-firmware/releases) for firmware downloads and release notes.
 
 ## 📱 Use with Sharpa Avatar App
 
-[Sharpa Avatar App](https://github.com/sharpa-robotics/sharpa-avatar-app/releases/tag/v1.2.3) is distributed separately. If no SDK is installed, App 1.2.3 installs its included `avatar-sdk 1.8.1-2` package, so App users only need to download the App installer. When updating an existing installation, the installer can install the matching SDK version from the configured Sharpa APT repository.
+[Sharpa Avatar App](https://github.com/sharpa-robotics/sharpa-avatar-app/releases/tag/v1.3.0) is distributed separately. If no SDK is installed, App 1.3.0 installs its included `avatar-sdk 2.0.0-8` package, so App users only need to download the App installer.
 
 The SDK installation starts after the App package is installed and may finish shortly afterward. Follow the App README to check its installation status.
 
@@ -50,11 +54,29 @@ The SDK installation starts after the App package is installed and may finish sh
 avatar-backend --help
 ```
 
+## Read glove joint angles with Python
+
+The installed sample reads 22 retargeted robot joint angles per hand. Use CPython 3.10–3.13 on amd64 or arm64. Plug in the USB dongle, power on a paired glove, and close the Avatar App or any standalone backend using the dongle.
+
+For a right glove, run this command from any directory:
+
+```bash
+python3 /opt/avatar-sdk/share/sample/python/avatar_example.py --side RIGHT
+```
+
+Bend one finger at a time. The terminal updates a line labeled `[RIGHT]` with angles in degrees for the thumb, index, middle, ring, and pinky fingers. Press **Ctrl+C** to stop.
+
+Use `--side LEFT` for a left glove. With both gloves connected, omit `--side` to display both hands. The sample loads `/opt/avatar-sdk/share/sdk_config.json` by default. To select another configuration, pass its path before the side option:
+
+```bash
+python3 /opt/avatar-sdk/share/sample/python/avatar_example.py /path/to/sdk_config.json --side LEFT
+```
+
 ## 🔄 Update
 
 For standalone SDK use, download the new package from [Releases](https://github.com/sharpa-robotics/sharpa-avatar-sdk/releases), then run `sudo apt install` with the path to that file.
 
-For App use, follow the App release instructions. App upgrades can retrieve the matching SDK version from the Sharpa APT repository.
+For App use, follow the App release instructions. The desktop App manages its paired SDK during an update.
 
 ## ❌ Uninstall
 
